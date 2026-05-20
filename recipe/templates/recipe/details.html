@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ recipe.title }}</title>
+</head>
+<body>
+    <h1>{{ recipe.title }}</h1>
+    
+    <div class="recipe-content">
+        <h3>Опис та інгредієнти:</h3>
+        <p>{{ recipe.description }}</p>
+    </div>
+
+    <hr>
+    
+    <p>
+        <strong>Дата публікації:</strong> 
+        {{ recipe.created_at|date:"d.m.Y" }}
+    </p>
+
+    <p>
+        <a href="{% url 'main' %}">&larr; Назад до списку рецептів 2023 року</a>
+    </p>
+</body>
+</html>
