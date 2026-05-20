@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404 
 from .models import Recipe
 
 def main(request):
@@ -12,3 +12,12 @@ def main(request):
     
     # Повертаємо згенеровану сторінку
     return render(request, 'recipe/main.html', context)
+def recipe_detail(request, id):
+    # get_object_or_404 автоматично викине помилку 404, якщо рецепт з таким id не існує
+    recipe = get_object_or_404(Recipe, id=id)
+    
+    context = {
+        'recipe': recipe
+    }
+    
+    return render(request, 'recipe/recipe_detail.html', context)
