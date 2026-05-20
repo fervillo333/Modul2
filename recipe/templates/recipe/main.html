@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Рецепти 2023 року</title>
+</head>
+<body>
+    <h1>Архів рецептів за 2023 рік</h1>
+    
+    <ul>
+        {% for recipe in recipes %}
+            <li>
+                <a href="{% url 'recipe_detail' id=recipe.id %}">
+                    {{ recipe.title }}
+                </a>
+            </li>
+        {% empty %}
+            <li>На жаль, за 2023 рік жодного рецепту не знайдено.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
